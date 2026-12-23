@@ -1,0 +1,20 @@
+name: Kalori Cetveli fotoğrafları
+on:
+  push:
+    branches: [kalori-fotolar]
+    paths: [assets/index.html, tool/fotolar.py, .github/workflows/fotolar.yml]
+permissions:
+  contents: write
+jobs:
+  fotolar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: KALORI_CIKTI=$PWD/cikti python3 tool/fotolar.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/foto cikti
+          git commit -m "Fotoğraflar hazırlandı" || echo "değişiklik yok"
+          git push
