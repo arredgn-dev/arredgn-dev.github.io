@@ -22,6 +22,46 @@ def yiyecekler():
     m = re.search(r"const Y=(\[[\s\S]*?\n\]);", s)
     return json.loads(m.group(1))
 
+# Kendiliğinden bulunan resmi yanlış ya da eksik olanlar için sırayla denenecek kaynaklar:
+# ("en", "İngilizce Vikipedi maddesi") ya da ("ara", "Commons araması").
+OZEL = {
+    "Tam buğday ekmeği": [("en", "Whole wheat bread"), ("ara", "whole wheat bread slices")],
+    "Yulaf ezmesi": [("en", "Rolled oats"), ("ara", "rolled oats bowl")],
+    "Yeşil zeytin": [("ara", "green olives bowl"), ("ara", "green olives")],
+    "Domates çorbası": [("en", "Tomato soup"), ("ara", "tomato soup bowl")],
+    "Zeytinyağlı taze fasulye": [("ara", "zeytinyağlı taze fasulye"), ("en", "Fasolakia")],
+    "İmam bayıldı": [("en", "İmam bayıldı"), ("ara", "imam bayildi")],
+    "Kıymalı pide": [("en", "Pide"), ("ara", "kıymalı pide")],
+    "Tavuk şiş": [("en", "Shish taouk"), ("ara", "chicken shish kebab")],
+    "Hamsi tava": [("ara", "hamsi tava"), ("ara", "fried anchovies")],
+    "Humus": [("en", "Hummus")],
+    "Kısır": [("en", "Kısır"), ("ara", "kısır salad")],
+    "Patlıcan salatası": [("en", "Eggplant salad"), ("ara", "patlıcan salatası")],
+    "Dibek kahvesi": [("ara", "dibek kahvesi"), ("ara", "Turkish coffee cup")],
+    "Filtre kahve (sade)": [("en", "Drip coffee"), ("ara", "black coffee cup")],
+    "Filtre kahve (sütlü)": [("en", "Drip coffee"), ("ara", "coffee with milk cup")],
+    "Revani": [("en", "Revani"), ("ara", "revani cake")],
+    "Menemen": [("en", "Menemen (food)"), ("ara", "menemen yemeği")],
+    "Menemen (sucuklu)": [("en", "Menemen (food)"), ("ara", "menemen sucuk")],
+    "Kivi": [("en", "Kiwifruit"), ("ara", "kiwifruit sliced")],
+    "Nohut yemeği": [("ara", "nohut yemeği"), ("ara", "chickpea stew")],
+    "Kola": [("en", "Cola"), ("ara", "glass of cola")],
+    "Çikolata (sütlü)": [("ara", "milk chocolate pieces"), ("en", "Milk chocolate")],
+    "Pasta (kremalı)": [("ara", "cream cake slice"), ("en", "Cream cake")],
+    "Muz": [("en", "Banana")],
+    "Armut": [("en", "Pear")],
+    "İncir (taze)": [("en", "Common fig"), ("ara", "fresh figs")],
+    "Ceviz": [("en", "Walnut"), ("ara", "walnuts shelled")],
+    "Fındık": [("en", "Hazelnut"), ("ara", "hazelnuts")],
+    "Badem": [("en", "Almond"), ("ara", "almonds")],
+    "Antep fıstığı": [("en", "Pistachio"), ("ara", "pistachios")],
+    "Bitki çayı (ıhlamur, adaçayı)": [("en", "Herbal tea"), ("ara", "herbal tea cup")],
+    "Balık (ızgara levrek)": [("ara", "grilled sea bass"), ("ara", "grilled fish plate")],
+    "Ispanak yemeği": [("ara", "ıspanak yemeği"), ("ara", "spinach dish")],
+    "Tavuk göğsü (ızgara)": [("ara", "grilled chicken breast"), ("en", "Chicken as food")],
+    "Gözleme (peynirli)": [("en", "Gözleme")],
+}
+
 def get(url, tekrar=3):
     for i in range(tekrar):
         try:
@@ -41,12 +81,12 @@ def ad_dosya(ad):
     a = unicodedata.normalize("NFKD", ad.replace("ı", "i").replace("İ", "i")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", a).strip("-")
 
-def madde_resimleri(basliklar):
-    """Türkçe Vikipedi madde başlığı -> özgür lisanslı ana resim dosya adı."""
+def madde_resimleri(basliklar, host="tr.wikipedia.org"):
+    """Vikipedi madde başlığı -> özgür lisanslı ana resim dosya adı."""
     sonuc = {}
     for i in range(0, len(basliklar), 40):
         p = basliklar[i:i + 40]
-        j = api("tr.wikipedia.org", {"action": "query", "redirects": 1, "prop": "pageimages",
+        j = api(host, {"action": "query", "redirects": 1, "prop": "pageimages",
                                      "piprop": "name", "pilicense": "free", "titles": "|".join(p)})
         q = j.get("query", {})
         ad = {b: b for b in p}
@@ -126,9 +166,21 @@ def main():
     print(f"Vikipedi maddesi resmi bulunan: {len(madde)}/{len(basliklar)}")
     ii = bilgi(sorted(set(madde.values())))
     manifest, eksik = {}, []
+    en_basliklar = sorted({v for l in OZEL.values() for (t, v) in l if t == "en"})
+    en_madde = madde_resimleri(en_basliklar, "en.wikipedia.org")
+    en_ii = bilgi(sorted(set(en_madde.values())))
     for y in Y:
         ad = y[0]; dosya = None; info = None
-        d = madde.get(y[5]) if len(y) > 5 else None
+        for tur, deger in OZEL.get(ad, []):
+            if tur == "en":
+                d = en_madde.get(deger)
+                if d and uygun(en_ii.get(d)):
+                    dosya, info = d, en_ii[d]
+            else:
+                dosya, info = ara(deger)
+            if dosya:
+                break
+        d = madde.get(y[5]) if len(y) > 5 and not dosya and ad not in OZEL else None
         if d and uygun(ii.get(d)):
             dosya, info = d, ii[d]
         if not dosya:
