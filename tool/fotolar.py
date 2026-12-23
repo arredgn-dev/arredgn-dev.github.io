@@ -37,20 +37,20 @@ OZEL = {
     "Humus": [("en", "Hummus")],
     "Kısır": [("en", "Kısır"), ("ara", "kısır salad")],
     "Patlıcan salatası": [("en", "Eggplant salad"), ("ara", "patlıcan salatası")],
-    "Dibek kahvesi": [("ara", "dibek kahvesi"), ("ara", "Turkish coffee cup")],
+    "Dibek kahvesi": [("tr", "Türk kahvesi")],
     "Filtre kahve (sade)": [("en", "Drip coffee"), ("ara", "black coffee cup")],
     "Filtre kahve (sütlü)": [("en", "Drip coffee"), ("ara", "coffee with milk cup")],
     "Revani": [("en", "Revani"), ("ara", "revani cake")],
     "Menemen": [("en", "Menemen (food)"), ("ara", "menemen yemeği")],
     "Menemen (sucuklu)": [("en", "Menemen (food)"), ("ara", "menemen sucuk")],
-    "Kivi": [("en", "Kiwifruit"), ("ara", "kiwifruit sliced")],
+    "Kivi": [("ara", "kiwi fruit halves"), ("ara", "kiwifruit cut")],
     "Nohut yemeği": [("ara", "nohut yemeği"), ("ara", "chickpea stew")],
     "Kola": [("en", "Cola"), ("ara", "glass of cola")],
     "Çikolata (sütlü)": [("ara", "milk chocolate pieces"), ("en", "Milk chocolate")],
     "Pasta (kremalı)": [("ara", "cream cake slice"), ("en", "Cream cake")],
     "Muz": [("en", "Banana")],
     "Armut": [("en", "Pear")],
-    "İncir (taze)": [("en", "Common fig"), ("ara", "fresh figs")],
+    "İncir (taze)": [("ara", "fresh figs halved"), ("ara", "figs fruit plate")],
     "Ceviz": [("en", "Walnut"), ("ara", "walnuts shelled")],
     "Fındık": [("en", "Hazelnut"), ("ara", "hazelnuts")],
     "Badem": [("en", "Almond"), ("ara", "almonds")],
@@ -58,8 +58,11 @@ OZEL = {
     "Bitki çayı (ıhlamur, adaçayı)": [("en", "Herbal tea"), ("ara", "herbal tea cup")],
     "Balık (ızgara levrek)": [("ara", "grilled sea bass"), ("ara", "grilled fish plate")],
     "Ispanak yemeği": [("ara", "ıspanak yemeği"), ("ara", "spinach dish")],
-    "Tavuk göğsü (ızgara)": [("ara", "grilled chicken breast"), ("en", "Chicken as food")],
+    "Tavuk göğsü (ızgara)": [("ara", "grilled chicken breast sliced"), ("ara", "tavuk ızgara"), ("ara", "grilled chicken plate")],
     "Gözleme (peynirli)": [("en", "Gözleme")],
+    "Sebze çorbası": [("en", "Vegetable soup"), ("tr", "Sebze çorbası")],
+    "Etli taze fasulye": [("tr", "Taze fasulye"), ("ara", "etli taze fasulye")],
+    "Hünkar beğendi": [("tr", "Hünkâr beğendi"), ("en", "Hünkar beğendi")],
 }
 
 def get(url, tekrar=3):
@@ -161,7 +164,7 @@ def main():
     en_az = int(sys.argv[sys.argv.index("--en-az") + 1]) if "--en-az" in sys.argv else 0
     Y = yiyecekler()
     os.makedirs(FOTO, exist_ok=True); os.makedirs(CIKTI, exist_ok=True)
-    basliklar = sorted({y[5] for y in Y if len(y) > 5 and y[5]})
+    basliklar = sorted({y[5] for y in Y if len(y) > 5 and y[5]} | {v for l in OZEL.values() for (t, v) in l if t == "tr"})
     madde = madde_resimleri(basliklar)
     print(f"Vikipedi maddesi resmi bulunan: {len(madde)}/{len(basliklar)}")
     ii = bilgi(sorted(set(madde.values())))
@@ -176,6 +179,10 @@ def main():
                 d = en_madde.get(deger)
                 if d and uygun(en_ii.get(d)):
                     dosya, info = d, en_ii[d]
+            elif tur == "tr":
+                d = madde.get(deger)
+                if d and uygun(ii.get(d)):
+                    dosya, info = d, ii[d]
             else:
                 dosya, info = ara(deger)
             if dosya:
