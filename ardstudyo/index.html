@@ -98,6 +98,33 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .vcard figcaption{padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px}
 .vcard figcaption span{font-size:14px;color:#e2b345}
 
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-top:22px}
+.mk{margin:0;border-radius:16px;overflow:hidden;background:var(--panel)}
+.mk .ph2{aspect-ratio:3/4;background:linear-gradient(#2a2620,#0b0a08);display:grid;place-items:center}
+.mk img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.mk figcaption{padding:10px 14px;font-size:15px}
+.mk figcaption small{display:block;color:var(--soft);font-size:13px}
+.pick{display:grid;gap:18px;margin-top:22px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:8px;font-family:Poppins,Inter,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.chips input:checked+span{background:#0b0a08;color:#e2b345;border-color:#e2b345}
+.chips input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}
+.chk input{width:22px;height:22px}
+.fld{display:grid;gap:6px;font-weight:600;font-size:15px}
+.fld input,.fld textarea{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ozet{margin-top:24px;background:#0b0a08;color:#f4efe4;border-radius:18px;padding:20px}
+.otitle{font-family:Poppins,sans-serif;font-weight:700;color:#e2b345;margin-bottom:8px}
+.ozet pre{white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;margin:0}
+.ofiyat{margin-top:10px;font-weight:600;color:#e2b345}
+.obtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn.dark{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #e2b345}
+.ozet .note{color:#bdb5a3}
+
 /* iletişim */
 .contact{background:var(--deep);color:#fff}
 .contact .lead{color:#d9d2c3}
@@ -112,7 +139,7 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
 
 <nav>
   <div class="brand"><img src="logo-ikon.jpg" alt=""><span>A.R.D Stüdyo</span></div>
-  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#fiyatlar">Fiyatlar</a><a href="#ornekler">Örnek işlerim</a></div>
+  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#fiyatlar">Fiyatlar</a><a href="#ornekler">Örnek işlerim</a><a href="#sec">Video seç</a></div>
   <a class="btn sun" href="#iletisim">Bize yazın</a>
 </nav>
 
@@ -124,7 +151,7 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
       <h1>Dükkânınızı telefonda izlenen bir videoyla anlatalım</h1>
       <p class="lead">Torbalı'daki kafe, kuaför, emlakçı ve tüm esnaf için Instagram ve TikTok'a hazır kısa tanıtım videoları ve sade web sayfaları hazırlıyorum. Siz işinize bakın, tanıtımınızı ben yapayım.</p>
       <div class="cta">
-        <a class="btn sun" href="#iletisim">Fiyat sorun</a>
+        <a class="btn sun" href="#sec">Videonuzu seçin</a>
         <a class="btn ghost" href="#ornekler">Örneklere bakın</a>
       </div>
       <div class="tags"><span>Kafe ve pastane</span><span>Kuaför ve güzellik</span><span>Emlak</span><span>Butik ve mağaza</span></div>
@@ -240,10 +267,10 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
         <video controls playsinline muted preload="metadata" poster="kafe-tanitim-isikli.jpg"><source src="kafe-tanitim-isikli.mp4" type="video/mp4"></video>
         <figcaption><b>Kafe tanıtım videosu</b><span>Yazılı, müzikli, kampanyalı</span></figcaption>
       </figure>
-      <div class="sample">
-        <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#d9583a"/><circle cx="150" cy="70" r="60" fill="#ffb37a" opacity=".6"/><rect x="56" y="150" width="88" height="46" rx="6" fill="#fff"/><rect x="56" y="140" width="88" height="14" rx="5" fill="#f2b8c6"/><circle cx="80" cy="132" r="9" fill="#c7333d"/><circle cx="118" cy="132" r="9" fill="#c7333d"/><circle cx="100" cy="235" r="18" fill="rgba(0,0,0,.35)"/><path d="M94 226l15 9l-15 9z" fill="#fff"/></svg>
-        <div class="t">Pastane videosu</div><div class="s">Yakında</div>
-      </div>
+      <figure class="vcard">
+        <video controls playsinline muted preload="metadata" poster="pastane-tanitim.jpg"><source src="pastane-tanitim.mp4" type="video/mp4"></video>
+        <figcaption><b>Pastane tanıtım videosu</b><span>Vitrin ve ürün tanıtımı</span></figcaption>
+      </figure>
       <div class="sample">
         <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#f2b8c6"/><circle cx="50" cy="60" r="50" fill="#fff" opacity=".4"/><rect x="74" y="100" width="52" height="96" rx="14" fill="#fff"/><rect x="82" y="82" width="36" height="22" rx="6" fill="#0b0a08"/><rect x="82" y="130" width="36" height="30" rx="6" fill="#e2b345"/><circle cx="100" cy="225" r="18" fill="rgba(0,0,0,.3)"/><path d="M94 216l15 9l-15 9z" fill="#fff"/></svg>
         <div class="t">Yüz jeli reklamı</div><div class="s">Yakında</div>
@@ -252,6 +279,40 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
         <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#1c1a15"/><rect x="30" y="80" width="140" height="120" rx="12" fill="#0b0a08" stroke="#e2b345" stroke-width="3" stroke-dasharray="8 8"/><path d="M100 120v40M80 140h40" stroke="#e2b345" stroke-width="4" stroke-linecap="round"/></svg>
         <div class="t">Sizin işletmeniz</div><div class="s">Sıradaki video sizin olsun</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="mankenler" class="band">
+  <div class="wrap">
+    <h2>Mankenler</h2>
+    <p class="lead">İsterseniz videonuzda yapay zekâ ile oluşturulmuş bir manken kullanabilirim. Hepsi örnek karakterdir, gerçek kişi değildir.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<section id="sec" class="band steps">
+  <div class="wrap">
+    <h2>Videonuzu seçin</h2>
+    <p class="lead">Seçimlerinizi yapın, sonra kopyalayıp Instagram'dan bana gönderin. Size özel fiyatla dönüş yapayım.</p>
+    <form class="pick" id="pick">
+      <fieldset><legend>İşletmeniz</legend><div class="chips" data-name="tur"></div></fieldset>
+      <fieldset><legend>Manken</legend><div class="chips" data-name="manken"></div></fieldset>
+      <fieldset><legend>Video süresi</legend><div class="chips" data-name="sure"></div></fieldset>
+      <fieldset><legend>Görüntüler</legend><div class="chips" data-name="cekim"></div></fieldset>
+      <label class="chk"><input type="checkbox" id="web"> Web sayfası da istiyorum</label>
+      <label class="fld">İşletmenizin adı<input type="text" id="ad" autocomplete="organization"></label>
+      <label class="fld">Eklemek istedikleriniz<textarea id="not" rows="3"></textarea></label>
+    </form>
+    <div class="ozet">
+      <div class="otitle">Seçimleriniz</div>
+      <pre id="ozet"></pre>
+      <div class="ofiyat" id="fiyat"></div>
+      <div class="obtns">
+        <button type="button" class="btn sun" id="kopyala">Seçimlerimi kopyala</button>
+        <a class="btn dark" href="https://ig.me/m/studyo.a.r.d">Instagram'dan gönder</a>
+      </div>
+      <p class="note" id="durum">Kopyaladıktan sonra Instagram mesajına yapıştırın.</p>
     </div>
   </div>
 </section>
@@ -269,5 +330,46 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
 
 <footer>A.R.D Stüdyo · Torbalı, İzmir</footer>
 
+<script>
+{
+const opts={
+ tur:['Kafe','Pastane','Restoran','Kozmetik','Market','Diğer'],
+ manken:['Mankensiz','Kadın manken','Erkek manken','Fark etmez'],
+ sure:['15 saniye','30 saniye','60 saniye'],
+ cekim:['Dükkânımda çekim yapılsın','Fotoğraf ve videolarımı göndereceğim']
+};
+const mankenler=[
+ {ad:'Manken 1',img:''},{ad:'Manken 2',img:''},{ad:'Manken 3',img:''},{ad:'Manken 4',img:''}
+];
+const sil='<svg width="70" height="100" viewBox="0 0 70 100" aria-hidden="true"><circle cx="35" cy="28" r="18" fill="#e2b345" opacity=".55"/><path d="M5 100c0-26 13-42 30-42s30 16 30 42z" fill="#e2b345" opacity=".55"/></svg>';
+document.getElementById('mgrid').innerHTML=mankenler.map(m=>'<figure class="mk">'+(m.img?'<img src="'+m.img+'" alt="'+m.ad+', yapay zekâ ile oluşturulmuş örnek manken">':'<div class="ph2">'+sil+'</div>')+'<figcaption>'+m.ad+'<small>'+(m.img?'Yapay zekâ ile oluşturuldu':'Yakında')+'</small></figcaption></figure>').join('');
+document.querySelectorAll('.chips').forEach(c=>{
+ const n=c.dataset.name;
+ c.innerHTML=opts[n].map((o,i)=>'<label><input type="radio" name="'+n+'" id="'+n+i+'" value="'+o+'"'+(i===0?' checked':'')+'><span>'+o+'</span></label>').join('');
+});
+const f=document.getElementById('pick'),oz=document.getElementById('ozet'),fy=document.getElementById('fiyat'),du=document.getElementById('durum');
+const val=n=>(f.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+function metin(){
+ const web=document.getElementById('web').checked,ad=document.getElementById('ad').value.trim(),nt=document.getElementById('not').value.trim();
+ const l=['Merhaba A.R.D Stüdyo, video istiyorum.','İşletme: '+val('tur')+(ad?' ('+ad+')':''),'Manken: '+val('manken'),'Süre: '+val('sure'),'Görüntüler: '+val('cekim')];
+ if(web)l.push('Web sayfası da istiyorum.');
+ if(nt)l.push('Not: '+nt);
+ return l.join('\n');
+}
+function guncelle(){
+ oz.textContent=metin();
+ let t=val('cekim').startsWith('Dükkân')?750:300;
+ let s='Başlangıç fiyatı: video '+t.toLocaleString('tr-TR')+' TL\'den';
+ if(document.getElementById('web').checked)s+=', web sayfası 2.500 TL\'den';
+ fy.textContent=s;
+}
+f.addEventListener('input',guncelle);f.addEventListener('change',guncelle);guncelle();
+document.getElementById('kopyala').addEventListener('click',async()=>{
+ const t=metin();
+ try{await navigator.clipboard.writeText(t);du.textContent='Kopyalandı. Şimdi Instagram\'dan gönder düğmesine basıp mesaja yapıştırın.';}
+ catch(e){const r=document.createRange();r.selectNodeContents(oz);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);du.textContent='Yazı seçildi, kopyalayıp Instagram mesajına yapıştırın.';}
+});
+}
+</script>
 </body>
 </html>
