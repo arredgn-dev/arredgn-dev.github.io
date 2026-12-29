@@ -93,6 +93,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .sample .t{position:relative;font-weight:600}
 .sample .s{position:relative;font-size:14px;color:#e2b345}
 
+.vcard{margin:0;border-radius:18px;overflow:hidden;background:#0b0a08;color:#fff;display:flex;flex-direction:column}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vcard figcaption{padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px}
+.vcard figcaption span{font-size:14px;color:#e2b345}
+
 /* iletişim */
 .contact{background:var(--deep);color:#fff}
 .contact .lead{color:#d9d2c3}
@@ -107,7 +112,7 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
 
 <nav>
   <div class="brand"><img src="logo-ikon.jpg" alt=""><span>A.R.D Stüdyo</span></div>
-  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#fiyatlar">Fiyatlar</a><a href="#ornekler">Örnekler</a></div>
+  <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#fiyatlar">Fiyatlar</a><a href="#ornekler">Örnek işlerim</a></div>
   <a class="btn sun" href="#iletisim">Bize yazın</a>
 </nav>
 
@@ -224,12 +229,20 @@ footer{background:var(--deep2);color:#bdb5a3;font-size:14px;padding:18px max(5vw
 
 <section id="ornekler" class="band steps">
   <div class="wrap">
-    <h2>Örnek videolar</h2>
-    <p class="lead">Yeni örnekler hazırlanıyor, burada yayınlanacak.</p>
+    <h2>Örnek işlerim</h2>
+    <p class="lead">Bu videolar örnek tasarımdır. Sizin işletmenizin videosunu dükkânınızda kendim çekip özel olarak hazırlıyorum.</p>
     <div class="samples">
+      <figure class="vcard">
+        <video controls playsinline muted preload="metadata" poster="barista-kahve.jpg"><source src="barista-kahve.mp4" type="video/mp4"></video>
+        <figcaption><b>Barista kahve hazırlıyor</b><span>Kafe için kısa tanıtım</span></figcaption>
+      </figure>
+      <figure class="vcard">
+        <video controls playsinline muted preload="metadata" poster="kafe-tanitim.jpg"><source src="kafe-tanitim.mp4" type="video/mp4"></video>
+        <figcaption><b>Kafe tanıtım videosu</b><span>Yazılı, müzikli, kampanyalı</span></figcaption>
+      </figure>
       <div class="sample">
-        <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#d9583a"/><circle cx="150" cy="70" r="60" fill="#ffb37a" opacity=".6"/><path d="M62 130h76l-7 70q-1 14 -15 14h-32q-14 0 -15 -14z" fill="#fff"/><ellipse cx="100" cy="130" rx="38" ry="8" fill="#6b3216"/><circle cx="100" cy="165" r="18" fill="rgba(0,0,0,.35)"/><path d="M94 156l15 9l-15 9z" fill="#fff"/></svg>
-        <div class="t">Kahve videosu</div><div class="s">Yakında</div>
+        <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#d9583a"/><circle cx="150" cy="70" r="60" fill="#ffb37a" opacity=".6"/><rect x="56" y="150" width="88" height="46" rx="6" fill="#fff"/><rect x="56" y="140" width="88" height="14" rx="5" fill="#f2b8c6"/><circle cx="80" cy="132" r="9" fill="#c7333d"/><circle cx="118" cy="132" r="9" fill="#c7333d"/><circle cx="100" cy="235" r="18" fill="rgba(0,0,0,.35)"/><path d="M94 226l15 9l-15 9z" fill="#fff"/></svg>
+        <div class="t">Pastane videosu</div><div class="s">Yakında</div>
       </div>
       <div class="sample">
         <svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="310" fill="#f2b8c6"/><circle cx="50" cy="60" r="50" fill="#fff" opacity=".4"/><rect x="74" y="100" width="52" height="96" rx="14" fill="#fff"/><rect x="82" y="82" width="36" height="22" rx="6" fill="#0b0a08"/><rect x="82" y="130" width="36" height="30" rx="6" fill="#e2b345"/><circle cx="100" cy="225" r="18" fill="rgba(0,0,0,.3)"/><path d="M94 216l15 9l-15 9z" fill="#fff"/></svg>
